@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Episodarr · Plex episode numbers that match Sonarr</title>
+    <meta name="description"
+        content="Episodarr makes Plex number your TV episodes exactly the way Sonarr names your files, with the right title and summary for each one.">
+    <meta name="theme-color" content="#1c1e24">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://episodarr.tvtime.dev">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Episodarr · Plex episode numbers that match Sonarr">
+    <meta property="og:description"
+        content="The file Sonarr calls S10E11 is the episode Plex shows as S10E11. A small self-hosted metadata provider for Plex.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/episodarr.css">
+    <!-- Scroll-reveal only hides content when JS is there to bring it back. -->
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="#top" aria-label="Episodarr home">
+                <img class="brand__mark" src="assets/logo.svg" alt="" width="36" height="36">
+                <span class="brand__name">Episodarr</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Main">
+                <a class="nav__link" href="#why">Why</a>
+                <a class="nav__link" href="#how">How it works</a>
+                <a class="nav__link" href="#features">Features</a>
+                <a class="nav__link" href="#faq">FAQ</a>
+                <a class="nav__link" href="#support">Support</a>
+                <a class="btn btn--accent btn--small nav__cta" href="https://github.com/jeremehancock/Episodarr"
+                    target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav"
+                aria-label="Open menu">
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ── Hero ─────────────────────────────────────────────── -->
+        <section class="hero" id="top">
+            <div class="hero__glow" aria-hidden="true"></div>
+            <div class="wrap hero__inner">
+                <div class="hero__copy reveal">
+                    <p class="eyebrow">
+                        <span class="dot" aria-hidden="true"></span>
+                        For Plex and Sonarr · Free &amp; open source
+                    </p>
+                    <h1 class="hero__title">
+                        Your files say S10E11.<br>
+                        <span class="grad">Plex should too.</span>
+                    </h1>
+                    <p class="hero__sub">
+                        Episodarr makes Plex number your TV episodes exactly the way Sonarr names your files, with
+                        the right title and summary for each one. One small container, and Plex and Sonarr finally
+                        agree.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="btn btn--accent btn--lg" href="https://github.com/jeremehancock/Episodarr"
+                            target="_blank" rel="noopener">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                            </svg>
+                            Get Episodarr on GitHub
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+                    </div>
+                </div>
+
+                <div class="hero__media reveal reveal--delay">
+                    <div class="shot" aria-label="Example: a season in Plex with and without Episodarr">
+                        <div class="shot__chrome" aria-hidden="true">
+                            <span class="shot__dot"></span><span class="shot__dot"></span><span
+                                class="shot__dot"></span>
+                            <span class="shot__url">plex.local</span>
+                        </div>
+                        <div class="mock__head">
+                            <div class="mock__poster" aria-hidden="true"></div>
+                            <div>
+                                <h2 class="mock__show">Harbor Lights</h2>
+                                <p class="mock__season">Season 2 · 6 files from Sonarr</p>
+                            </div>
+                        </div>
+                        <div class="mock__toggle" role="group" aria-label="Which agent Plex uses">
+                            <button type="button" id="modePlex" aria-pressed="true">Plex's TV agent</button>
+                            <button type="button" id="modeEpi" class="is-episodarr" aria-pressed="false">With
+                                Episodarr</button>
+                        </div>
+                        <ul class="eps" id="eps"></ul>
+                        <div class="mock__foot" aria-live="polite">
+                            <span id="footPlex" class="is-on">TMDB counts the two-parter as one episode, so 4 of 6
+                                files show the wrong episode, and the last one has no details at all.</span>
+                            <span id="footEpi">Every file shows the episode Sonarr says it is. The example show and
+                                its titles are made up.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Why ──────────────────────────────────────────────── -->
+        <section class="section section--alt" id="why">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">Why it exists</p>
+                    <h2 class="section__title">Two databases, two ways of counting episodes</h2>
+                    <p class="section__sub">
+                        Sonarr names your files using TheTVDB's episode order. From 3 December 2026 Plex no longer
+                        uses TheTVDB, and its own TV agent follows TMDB's order instead. For most shows the two
+                        agree. For some, they don't.
+                    </p>
+                </div>
+                <ol class="steps grid--3">
+                    <li class="step reveal">
+                        <span class="step__num">1</span>
+                        <h3 class="step__title">Episodes get shifted</h3>
+                        <p class="step__text">When TMDB merges a two-parter or orders a season differently, every
+                            later episode moves along by one, so Plex shows the wrong title for your files.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">2</span>
+                        <h3 class="step__title">Episodes go missing</h3>
+                        <p class="step__text">When TMDB doesn't list an episode at all, Plex has nothing to match
+                            the file to, so the file shows up as a bare "Episode 6" with no summary.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">3</span>
+                        <h3 class="step__title">Episodarr lines them up</h3>
+                        <p class="step__text">Episodarr hands Plex the same episode list Sonarr already uses, so
+                            every file gets its own title back. There's no TheTVDB key to set up.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ── How it works ─────────────────────────────────────── -->
+        <section class="section" id="how">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">How it works</p>
+                    <h2 class="section__title">A small container Plex asks for episode details</h2>
+                    <p class="section__sub">
+                        Episodarr is a Plex "custom metadata provider": a service Plex asks, instead of its own
+                        servers, for a show's seasons, episode numbers, titles and summaries. Episodarr answers
+                        with what Sonarr already knows.
+                    </p>
+                </div>
+
+                <div class="flow reveal">
+                    <div class="flow__card">
+                        <div class="flow__logo"><img src="assets/sonarr.svg" alt="Sonarr logo"></div>
+                        <h3 class="flow__title">Sonarr</h3>
+                        <p class="flow__text">Already knows every episode in TheTVDB's order. It's the same order it
+                            used to name your files.</p>
+                    </div>
+                    <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></div>
+                    <div class="flow__card is-center">
+                        <div class="flow__logo"><img class="is-rounded" src="assets/logo.svg" alt="Episodarr logo">
+                        </div>
+                        <h3 class="flow__title">Episodarr</h3>
+                        <p class="flow__text">Turns Sonarr's episode list into the details Plex asks for, filling
+                            only the gaps it's sure about.</p>
+                    </div>
+                    <div class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></div>
+                    <div class="flow__card">
+                        <div class="flow__logo"><img src="assets/plex.svg" alt="Plex logo"></div>
+                        <h3 class="flow__title">Plex</h3>
+                        <p class="flow__text">Shows S10E11 as S10E11. Plex Series, second in the agent, adds
+                            cast, genres and theme music.</p>
+                    </div>
+                </div>
+
+                <div class="notes grid--3 reveal">
+                    <div class="note">
+                        <p class="note__title">TMDB as a backup</p>
+                        <p class="note__text">Fills in missing titles, summaries and pictures, with a free key.</p>
+                    </div>
+                    <div class="note">
+                        <p class="note__title">TVmaze as a second backup</p>
+                        <p class="note__text">Fills in whatever TMDB couldn't find, with no key needed at all.</p>
+                    </div>
+                    <div class="note">
+                        <p class="note__title">Safety first</p>
+                        <p class="note__text">Gaps are only filled when air dates line up. A wrong title is worse.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Features ─────────────────────────────────────────── -->
+        <section class="section section--alt" id="features">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">Features</p>
+                    <h2 class="section__title">Built to be trusted with your library</h2>
+                </div>
+                <div class="grid grid--features">
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M4 6h16M4 12h16M4 18h10" />
+                            </svg></span>
+                        <h3 class="card__title">Sonarr's numbering</h3>
+                        <p class="card__text">Numbers, titles, summaries and air dates come from Sonarr, including
+                            specials TMDB doesn't have.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
+                                <path d="M9 12l2 2 4-4" />
+                            </svg></span>
+                        <h3 class="card__title">Careful gap-filling</h3>
+                        <p class="card__text">Missing details come from TMDB or TVmaze only when the air dates and
+                            the nearby episodes agree.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <rect x="5" y="3" width="14" height="18" rx="2" />
+                                <path d="M9 8h6M9 12h6" />
+                            </svg></span>
+                        <h3 class="card__title">Poster keeper</h3>
+                        <p class="card__text">Saves every poster, background and thumbnail before you switch a
+                            library, then puts them back.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M3 12h4l3-8 4 16 3-8h4" />
+                            </svg></span>
+                        <h3 class="card__title">Health page</h3>
+                        <p class="card__text">A simple page with a green or red box saying if Sonarr, TMDB and
+                            TVmaze can all be reached.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                            </svg></span>
+                        <h3 class="card__title">Episode data report</h3>
+                        <p class="card__text">Shows what came complete from TheTVDB, what was filled in, and why any
+                            gap was left alone.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                                <rect x="4" y="11" width="16" height="10" rx="2" />
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                            </svg></span>
+                        <h3 class="card__title">Read-only and tidy</h3>
+                        <p class="card__text">Never runs as root, keeps your keys out of its logs, and turns away
+                            anything but TV libraries.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Three steps ──────────────────────────────────────── -->
+        <section class="section" id="steps">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">Getting going</p>
+                    <h2 class="section__title">Three steps to episodes that match</h2>
+                </div>
+                <ol class="steps grid--3">
+                    <li class="step reveal">
+                        <span class="step__num">1</span>
+                        <h3 class="step__title">Run it next to Sonarr</h3>
+                        <p class="step__text">A small Docker container that reads your episode lists from Sonarr.
+                            Point it at Sonarr and it's ready.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">2</span>
+                        <h3 class="step__title">Add it to Plex</h3>
+                        <p class="step__text">Add Episodarr as a metadata provider, then put it first in a TV agent
+                            with Plex Series behind it.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">3</span>
+                        <h3 class="step__title">Watch it line up</h3>
+                        <p class="step__text">Refresh the library and every file shows the episode Sonarr says it
+                            is, with its own title and summary.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ── Run it ───────────────────────────────────────────── -->
+        <section class="section section--alt" id="get-started">
+            <div class="wrap">
+                <div class="cta reveal">
+                    <div class="cta__copy">
+                        <h2 class="cta__title">Run it on your own server</h2>
+                        <p class="cta__text">
+                            Episodarr is a single container that sits on your home network between Sonarr and Plex.
+                            No accounts, no cloud, and it only ever reads. Full setup steps, every setting and the
+                            guide to switching an existing library live on GitHub.
+                        </p>
+                        <div class="cta__actions">
+                            <a class="btn btn--accent btn--lg"
+                                href="https://github.com/jeremehancock/Episodarr#quick-start" target="_blank"
+                                rel="noopener">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                                </svg>
+                                Installation guide
+                            </a>
+                            <a class="btn btn--ghost btn--lg" href="https://github.com/jeremehancock/Episodarr/issues"
+                                target="_blank" rel="noopener">Report an issue</a>
+                        </div>
+                    </div>
+                    <ul class="cta__list">
+                        <li>Runs in Docker with a single compose file</li>
+                        <li>Needs Plex Media Server 1.43 or newer</li>
+                        <li>Works with Sonarr v4, no TheTVDB key</li>
+                        <li>Stays on your home network, never root</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── FAQ ──────────────────────────────────────────────── -->
+        <section class="section" id="faq">
+            <div class="wrap wrap--narrow">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">FAQ</p>
+                    <h2 class="section__title">Questions, answered</h2>
+                </div>
+                <div class="faq">
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Does Episodarr change my files or my Sonarr?</summary>
+                        <div class="faq__a">
+                            <p>No. It only reads from Sonarr and answers Plex's questions about your shows. Your
+                                files, folders and Sonarr settings are never touched.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Do I need a TheTVDB account?</summary>
+                        <div class="faq__a">
+                            <p>No. Sonarr already gets TheTVDB's episode lists, and Episodarr reads them from
+                                Sonarr. A free TMDB key is optional and only used to fill gaps.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">What happens to the posters I picked by hand?</summary>
+                        <div class="faq__a">
+                            <p>Switching an existing library to a new agent can reset them. Episodarr's poster
+                                keeper saves every poster, background and episode thumbnail before the switch and
+                                puts them back after it.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can I use it for movies or music?</summary>
+                        <div class="faq__a">
+                            <p>No, it's for TV libraries only. If another kind of library ever asks, Episodarr turns
+                                the request away, so it never gives movies or music any details.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">What about shows Sonarr doesn't manage?</summary>
+                        <div class="faq__a">
+                            <p>Episodarr has nothing to give them, so they keep the details they already have in
+                                Plex but won't get updates. Adding them to Sonarr fixes that.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can I reach it from outside my home?</summary>
+                        <div class="faq__a">
+                            <p>Please don't. Plex can't send a login to a metadata provider, so Episodarr has none.
+                                Keep it on your home network, and don't forward its port or put it behind a public
+                                reverse proxy.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can I switch back?</summary>
+                        <div class="faq__a">
+                            <p>Yes. Set the library's agent back to the one it had, refresh it, and use the poster
+                                keeper's saved copy to put your posters back.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── More from tvtime.dev ─────────────────────────────── -->
+        <section class="section section--alt" id="more">
+            <div class="wrap">
+                <div class="section__head section__head--center reveal">
+                    <p class="eyebrow eyebrow--plain">Same developer</p>
+                    <h2 class="section__title">More for your Plex server</h2>
+                </div>
+                <div class="grid--3 reveal">
+                    <a class="card family__card" href="https://getmarquee.now" target="_blank" rel="noopener">
+                        <img src="assets/family/marquee.svg" alt="">
+                        <span>
+                            <span class="family__name">Marquee</span><br>
+                            <span class="family__tag">Your Plex posters, your way</span>
+                        </span>
+                    </a>
+                    <a class="card family__card" href="https://getglimpse.now" target="_blank" rel="noopener">
+                        <img src="assets/family/glimpse.png" alt="">
+                        <span>
+                            <span class="family__name">Glimpse</span><br>
+                            <span class="family__tag">A window into your library</span>
+                        </span>
+                    </a>
+                    <a class="card family__card" href="https://cinemetric.dev" target="_blank" rel="noopener">
+                        <img src="assets/family/cinemetric.svg" alt="">
+                        <span>
+                            <span class="family__name">Cinemetric</span><br>
+                            <span class="family__tag">Ask Claude about your Plex</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="center-note">All of them live at <a href="https://tvtime.dev">tvtime.dev</a>.</p>
+            </div>
+        </section>
+
+        <!-- ── Support ──────────────────────────────────────────── -->
+        <section class="section" id="support">
+            <div class="wrap wrap--narrow">
+                <div class="support reveal">
+                    <span class="support__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 20.5s-7.5-4.4-7.5-9.4a4.1 4.1 0 0 1 7.5-2.3 4.1 4.1 0 0 1 7.5 2.3c0 5-7.5 9.4-7.5 9.4Z" />
+                        </svg>
+                    </span>
+                    <h2 class="support__title">Support Development</h2>
+                    <p class="support__text">
+                        Episodarr is free and always will be. If it saved you from a season of mislabelled episodes,
+                        you can throw a few dollars at ongoing development, or at another hard drive for the server
+                        that is definitely not running out of room.
+                    </p>
+                    <a class="btn btn--accent btn--lg" href="https://www.buymeacoffee.com/jeremehancock"
+                        target="_blank" rel="noopener">
+                        <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z" />
+                            <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+                            <path d="M8 3.5v2M12 3.5v2" />
+                        </svg>
+                        Buy me a coffee
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="brand" href="#top" aria-label="Episodarr home">
+                    <img class="brand__mark" src="assets/logo.svg" alt="" width="32" height="32">
+                    <span class="brand__name">Episodarr</span>
+                </a>
+                <p class="site-footer__tag">Plex episode numbers that match Sonarr.</p>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Footer">
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+                <a href="#faq">FAQ</a>
+                <a href="#support">Support</a>
+                <a href="https://github.com/jeremehancock/Episodarr" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/jeremehancock/Episodarr/issues" target="_blank" rel="noopener">Issues</a>
+                <a href="https://github.com/jeremehancock/Episodarr/blob/main/LICENSE" target="_blank"
+                    rel="noopener">License</a>
+            </nav>
+        </div>
+
+        <div class="wrap site-footer__legal">
+            <p>&copy; <span id="year">2026</span> <a href="https://jeremehancock.com" target="_blank"
+                    rel="noopener">Jereme Hancock</a>. Released under the MIT license. Part of <a
+                    href="https://tvtime.dev">tvtime.dev</a>.</p>
+            <p>Not affiliated with or endorsed by Plex, Inc. or Sonarr.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        /* The before/after season in the hero. Example data for a made-up show:
+           Sonarr (TheTVDB) has a two-part episode that TMDB lists as one, so from
+           episode 4 on, TMDB's numbers are one behind Sonarr's. */
+        (function () {
+            'use strict';
+
+            var sonarr = ['Low Tide', 'The Lighthouse Keeper', 'Storm Warning (Part 1)',
+                'Storm Warning (Part 2)', 'Fog Bank', 'Homecoming'];
+            var tmdb = ['Low Tide', 'The Lighthouse Keeper', 'Storm Warning', 'Fog Bank', 'Homecoming'];
+            var colors = [['#2b4f66', '#132430'], ['#6b4a2b', '#2a1a0e'], ['#3c3f5c', '#14152a'],
+                ['#33465a', '#0f1824'], ['#556066', '#1c2224'], ['#6b5a2b', '#2b2210']];
+
+            var list = document.getElementById('eps');
+            var btnPlex = document.getElementById('modePlex');
+            var btnEpi = document.getElementById('modeEpi');
+            var footPlex = document.getElementById('footPlex');
+            var footEpi = document.getElementById('footEpi');
+
+            function node(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text != null) n.textContent = text;
+                return n;
+            }
+
+            function draw(mode) {
+                list.replaceChildren();
+                sonarr.forEach(function (realTitle, i) {
+                    var num = i + 1;
+                    var shown = mode === 'plex' ? tmdb[i] : realTitle;
+                    var ok = shown === realTitle;
+
+                    var thumb = node('div', 'ep__thumb' + (shown ? '' : ' is-blank'));
+                    thumb.style.setProperty('--h1', colors[i][0]);
+                    thumb.style.setProperty('--h2', colors[i][1]);
+                    thumb.appendChild(node('span', null, 'E' + num));
+
+                    var mid = node('div');
+                    mid.appendChild(node('div', 'ep__title', num + '. ' + (shown || 'Episode ' + num)));
+                    mid.appendChild(node('div', 'ep__file', 'Harbor.Lights.S02E0' + num + '.mkv'));
+                    mid.appendChild(node('div', 'ep__note' + (ok ? ' is-ok' : ''),
+                        ok ? 'Matches the file' : 'File is really: ' + realTitle));
+
+                    var badge = node('div', 'ep__badge ' + (ok ? 'is-ok' : 'is-bad'), ok ? '✓' : '✕');
+                    badge.setAttribute('aria-label', ok ? 'Correct' : 'Wrong');
+
+                    var li = node('li', 'ep');
+                    li.append(thumb, mid, badge);
+                    list.appendChild(li);
+                });
+
+                btnPlex.setAttribute('aria-pressed', String(mode === 'plex'));
+                btnEpi.setAttribute('aria-pressed', String(mode !== 'plex'));
+                footPlex.classList.toggle('is-on', mode === 'plex');
+                footEpi.classList.toggle('is-on', mode !== 'plex');
+            }
+
+            btnPlex.addEventListener('click', function () { draw('plex'); });
+            btnEpi.addEventListener('click', function () { draw('episodarr'); });
+            draw('plex');
+        })();
+    </script>
+</body>
+
+</html>
