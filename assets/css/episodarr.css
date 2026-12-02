@@ -326,6 +326,13 @@ a.card:hover {
 }
 
 /* ── More from tvtime.dev ──────────────────────────────────────── */
+/* Four sibling apps: two by two, so none is left alone on a row. */
+.family {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .family__card {
     display: flex;
     align-items: center;
@@ -374,6 +381,12 @@ a.card:hover {
 
     .flow__arrow svg {
         transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .family {
+        grid-template-columns: 1fr;
     }
 }
 
