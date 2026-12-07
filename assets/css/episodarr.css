@@ -1,6 +1,17 @@
 /* Episodarr's own pieces, on top of the shared styles.css (the same base the
    Marquee site uses, so the two sites look like one family). */
 
+/* ── Logo ──────────────────────────────────────────────────────
+   The logo's square is the same dark colour as the page, so give it a thin
+   light edge and a soft shadow to lift it off the background (the same ring
+   the CLIX site uses, so every site in the family matches). */
+.brand__mark,
+.flow__logo img.is-rounded,
+.family__card img {
+    border-radius: 22%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .35);
+}
+
 /* ── Grids of three ────────────────────────────────────────────
    Three across, then straight to one per row before the columns get narrow
    enough for their text to wrap unevenly. Skipping a two-column step also
