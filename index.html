@@ -50,6 +50,7 @@
                 <a class="nav__link" href="#why">Why</a>
                 <a class="nav__link" href="#how">How it works</a>
                 <a class="nav__link" href="#features">Features</a>
+                <a class="nav__link" href="#orders">Orders</a>
                 <a class="nav__link" href="#faq">FAQ</a>
                 <a class="nav__link" href="#support">Support</a>
                 <a class="btn btn--accent btn--small nav__cta" href="https://github.com/jeremehancock/Episodarr"
@@ -290,8 +291,93 @@
             </div>
         </section>
 
+        <!-- ── Episode orders ───────────────────────────────────── -->
+        <section class="section" id="orders">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">Episode orders</p>
+                    <h2 class="section__title">Watch a show in Absolute order</h2>
+                    <p class="section__sub">
+                        Some shows are best watched in a different order from the one they first aired in. For
+                        those, Episodarr can offer a second order, <strong>Absolute</strong>, that numbers every
+                        episode straight through using its absolute number in Sonarr. You pick it per show, in
+                        Plex.
+                    </p>
+                </div>
+
+                <div class="orders">
+                    <div class="order-card reveal">
+                        <p class="order-card__head">Cowboy Bebop, season 1</p>
+                        <p class="order-card__sub">Its first TV run skipped and reordered sessions, so TheTVDB's
+                            normal order starts in the middle.</p>
+                        <table class="order-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Episode</th>
+                                    <th scope="col">Aired</th>
+                                    <th scope="col" class="is-abs">Absolute</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Session #1: Asteroid Blues</th>
+                                    <td>S01E13</td>
+                                    <td class="is-abs">S01E01</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Session #2: Stray Dog Strut</th>
+                                    <td>S01E01</td>
+                                    <td class="is-abs">S01E02</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Session #3: Honky Tonk Women</th>
+                                    <td>S01E02</td>
+                                    <td class="is-abs">S01E03</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Session #4: Gateway Shuffle</th>
+                                    <td>S01E14</td>
+                                    <td class="is-abs">S01E04</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="order-card__how">In Plex: open the show, then <strong>Edit &gt; Advanced &gt;
+                                Episode ordering</strong>, choose <strong>TheTVDB via Sonarr (Absolute)</strong>
+                            and save.</p>
+                    </div>
+
+                    <ul class="order-points">
+                        <li class="note reveal">
+                            <p class="note__title">Nothing changes unless you pick it</p>
+                            <p class="note__text">Every show stays in the normal order, exactly as before, until you
+                                choose Absolute for that one show.</p>
+                        </li>
+                        <li class="note reveal">
+                            <p class="note__title">Offered when the numbers are tidy</p>
+                            <p class="note__text">A show gets it when every regular episode has an absolute number
+                                in Sonarr, running from 1 with none missing or repeated. Most anime does.</p>
+                        </li>
+                        <li class="note reveal">
+                            <p class="note__title">Rename your files first</p>
+                            <p class="note__text">Plex places a file by the SxxEyy in its name, so in Absolute order
+                                Session #1 must be named S01E01. Specials stay in season 0.</p>
+                        </li>
+                        <li class="note reveal">
+                            <p class="note__title">Pick it before anyone starts watching</p>
+                            <p class="note__text">Switching order gives the episodes new IDs, and watched marks can
+                                land on the wrong episodes, for everyone the show is shared with.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="center-note reveal">Just updated? Refresh a show's metadata once before its menu lists
+                    the new order. <a href="https://github.com/jeremehancock/Episodarr#episode-orders"
+                        target="_blank" rel="noopener">Full details on GitHub</a>.</p>
+            </div>
+        </section>
+
         <!-- ── Three steps ──────────────────────────────────────── -->
-        <section class="section" id="steps">
+        <section class="section section--alt" id="steps">
             <div class="wrap">
                 <div class="section__head reveal">
                     <p class="eyebrow eyebrow--plain">Getting going</p>
@@ -321,7 +407,7 @@
         </section>
 
         <!-- ── Run it ───────────────────────────────────────────── -->
-        <section class="section section--alt" id="get-started">
+        <section class="section" id="get-started">
             <div class="wrap">
                 <div class="cta reveal">
                     <div class="cta__copy">
@@ -356,7 +442,7 @@
         </section>
 
         <!-- ── FAQ ──────────────────────────────────────────────── -->
-        <section class="section" id="faq">
+        <section class="section section--alt" id="faq">
             <div class="wrap wrap--narrow">
                 <div class="section__head reveal">
                     <p class="eyebrow eyebrow--plain">FAQ</p>
@@ -408,6 +494,25 @@
                         </div>
                     </details>
                     <details class="faq__item reveal">
+                        <summary class="faq__q">Can I watch a show in a different episode order?</summary>
+                        <div class="faq__a">
+                            <p>Yes, for shows whose absolute numbers in Sonarr run tidily from 1, which includes
+                                most anime. In Plex, pick <strong>TheTVDB via Sonarr (Absolute)</strong> under the
+                                show's <strong>Edit &gt; Advanced &gt; Episode ordering</strong>. Rename the files to
+                                match first, and pick it before anyone starts watching, because switching order can
+                                move watched marks to the wrong episodes.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">I updated, but the Absolute order isn't in the menu</summary>
+                        <div class="faq__a">
+                            <p>Plex keeps the list of orders it saved at the show's last refresh. Refresh the show's
+                                metadata once (or the whole library) and the menu will list Episodarr's orders. If it
+                                still doesn't, that show's absolute numbers in Sonarr aren't complete, so only the
+                                normal order is offered.</p>
+                        </div>
+                    </details>
+                    <details class="faq__item reveal">
                         <summary class="faq__q">Can I switch back?</summary>
                         <div class="faq__a">
                             <p>Yes. Set the library's agent back to the one it had, refresh it, and use the poster
@@ -419,7 +524,7 @@
         </section>
 
         <!-- ── More from tvtime.dev ─────────────────────────────── -->
-        <section class="section section--alt" id="more">
+        <section class="section" id="more">
             <div class="wrap">
                 <div class="section__head section__head--center reveal">
                     <p class="eyebrow eyebrow--plain">Same developer</p>
@@ -460,7 +565,7 @@
         </section>
 
         <!-- ── Support ──────────────────────────────────────────── -->
-        <section class="section" id="support">
+        <section class="section section--alt" id="support">
             <div class="wrap wrap--narrow">
                 <div class="support reveal">
                     <span class="support__icon" aria-hidden="true">
@@ -502,6 +607,7 @@
             <nav class="site-footer__links" aria-label="Footer">
                 <a href="#how">How it works</a>
                 <a href="#features">Features</a>
+                <a href="#orders">Episode orders</a>
                 <a href="#faq">FAQ</a>
                 <a href="#support">Support</a>
                 <a href="https://github.com/jeremehancock/Episodarr" target="_blank" rel="noopener">GitHub</a>
