@@ -307,9 +307,9 @@
 
                 <div class="orders">
                     <div class="order-card reveal">
-                        <p class="order-card__head">Cowboy Bebop, season 1</p>
-                        <p class="order-card__sub">Its first TV run skipped and reordered sessions, so TheTVDB's
-                            normal order starts in the middle.</p>
+                        <p class="order-card__head">Starfall Couriers, season 1</p>
+                        <p class="order-card__sub">Its first TV run skipped and reordered deliveries, so TheTVDB's
+                            normal order starts in the middle. The example show and its titles are made up.</p>
                         <table class="order-table">
                             <thead>
                                 <tr>
@@ -320,22 +320,22 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <th scope="row">Session #1: Asteroid Blues</th>
+                                    <th scope="row">Delivery #1: Dust on the Wind</th>
                                     <td>S01E13</td>
                                     <td class="is-abs">S01E01</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Session #2: Stray Dog Strut</th>
+                                    <th scope="row">Delivery #2: The Lantern Run</th>
                                     <td>S01E01</td>
                                     <td class="is-abs">S01E02</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Session #3: Honky Tonk Women</th>
+                                    <th scope="row">Delivery #3: Cargo of Echoes</th>
                                     <td>S01E02</td>
                                     <td class="is-abs">S01E03</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Session #4: Gateway Shuffle</th>
+                                    <th scope="row">Delivery #4: Last Stop, Halcyon</th>
                                     <td>S01E14</td>
                                     <td class="is-abs">S01E04</td>
                                 </tr>
@@ -359,8 +359,8 @@
                         </li>
                         <li class="note reveal">
                             <p class="note__title">Rename your files first</p>
-                            <p class="note__text">Plex places a file by the SxxEyy in its name, so in Absolute order
-                                Session #1 must be named S01E01. Specials stay in season 0.</p>
+                            <p class="note__text">Plex places a file by its name and folder, so in Absolute order
+                                Delivery #1 must be named by its absolute number, 001. Specials stay in season 0.</p>
                         </li>
                         <li class="note reveal">
                             <p class="note__title">Pick it before anyone starts watching</p>
@@ -368,6 +368,17 @@
                                 land on the wrong episodes, for everyone the show is shared with.</p>
                         </li>
                     </ul>
+                </div>
+
+                <div class="order-warn reveal">
+                    <p class="order-warn__title">Read this before you pick Absolute</p>
+                    <p class="order-warn__text">Your file names, and the name format Sonarr uses for the show, have
+                        to match the order, or Plex puts episodes in the wrong places. Episodarr's README shows
+                        which names work and how to set up Sonarr for each order:
+                        <a href="https://github.com/jeremehancock/Episodarr#file-names-for-the-absolute-order"
+                            target="_blank" rel="noopener">File names for the Absolute order</a> and
+                        <a href="https://github.com/jeremehancock/Episodarr#sonarr-naming-for-each-order"
+                            target="_blank" rel="noopener">Sonarr naming for each order</a>.</p>
                 </div>
 
                 <p class="center-note reveal">Just updated? Refresh a show's metadata once before its menu lists
@@ -499,8 +510,13 @@
                             <p>Yes, for shows whose absolute numbers in Sonarr run tidily from 1, which includes
                                 most anime. In Plex, pick <strong>TheTVDB via Sonarr (Absolute)</strong> under the
                                 show's <strong>Edit &gt; Advanced &gt; Episode ordering</strong>. Rename the files to
-                                match first, and pick it before anyone starts watching, because switching order can
-                                move watched marks to the wrong episodes.</p>
+                                match first (the README's
+                                <a href="https://github.com/jeremehancock/Episodarr#file-names-for-the-absolute-order"
+                                    target="_blank" rel="noopener">file names</a> and
+                                <a href="https://github.com/jeremehancock/Episodarr#sonarr-naming-for-each-order"
+                                    target="_blank" rel="noopener">Sonarr naming</a> sections show how), and pick it
+                                before anyone starts watching, because switching order can move watched marks to the
+                                wrong episodes.</p>
                         </div>
                     </details>
                     <details class="faq__item reveal">

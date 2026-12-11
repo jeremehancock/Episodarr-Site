@@ -507,3 +507,30 @@ a.card:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* The "read this first" box under the Absolute order: amber edge so it stands
+   out from the plain notes above it. */
+.order-warn {
+    margin-top: 26px;
+    padding: 18px 22px;
+    border: 1px solid rgba(229, 160, 13, .45);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: rgba(229, 160, 13, .07);
+}
+
+.order-warn__title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.order-warn__text {
+    color: var(--muted);
+    font-size: 15px;
+    text-wrap: pretty;
+}
+
+.order-warn__text a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
